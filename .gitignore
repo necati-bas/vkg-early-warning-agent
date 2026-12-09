@@ -12,3 +12,6 @@ __pycache__/
 # OS / editor
 .DS_Store
 .vscode/
+
+# Claude working file (local only, may contain private notes)
+PROGRESS.json
