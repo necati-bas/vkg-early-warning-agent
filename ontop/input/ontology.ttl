@@ -62,19 +62,19 @@
 
 # Supplier
 :supplierId a owl:DatatypeProperty ; rdfs:domain :Supplier ; rdfs:range xsd:string ;
-    rdfs:comment "Supplier id, e.g. 'SUP-02'." .
+    rdfs:comment "Supplier id, e.g. 'SUP-05'." .
 :supplierName a owl:DatatypeProperty ; rdfs:domain :Supplier ; rdfs:range xsd:string ;
-    rdfs:comment "Fictional supplier name, e.g. 'Supplier Beta'." .
+    rdfs:comment "Fictional supplier name, e.g. 'Supplier Epsilon'." .
 :country a owl:DatatypeProperty ; rdfs:domain :Supplier ; rdfs:range xsd:string ;
     rdfs:comment "ISO country code." .
 :partType a owl:DatatypeProperty ; rdfs:range xsd:string ;
     rdfs:comment "Part type of a supplier or batch: SEAL, BRAKE_SENSOR, CONTROL_UNIT, WIRING_HARNESS." .
 :partDescription a owl:DatatypeProperty ; rdfs:domain :Supplier ; rdfs:range xsd:string ;
-    rdfs:comment "Human-readable part type, e.g. 'Door seal'." .
+    rdfs:comment "Human-readable part type, e.g. 'Body control unit'." .
 
 # Batch
 :batchId a owl:DatatypeProperty ; rdfs:domain :SupplierBatch ; rdfs:range xsd:string ;
-    rdfs:comment "Batch id, format B-<supplier>-<yyyymmdd>, e.g. 'B-SUP02-20260302'." .
+    rdfs:comment "Batch id, format B-<supplier>-<yyyymmdd>, e.g. 'B-SUP05-20260105'." .
 :deliveryDate a owl:DatatypeProperty ; rdfs:domain :SupplierBatch ; rdfs:range xsd:date .
 :quantity a owl:DatatypeProperty ; rdfs:domain :SupplierBatch ; rdfs:range xsd:integer .
 :inspectionSampleSize a owl:DatatypeProperty ; rdfs:domain :SupplierBatch ; rdfs:range xsd:integer ;
@@ -98,7 +98,7 @@
 
 # Test station
 :stationId a owl:DatatypeProperty ; rdfs:domain :TestStation ; rdfs:range xsd:string ;
-    rdfs:comment "Station id, e.g. 'PLANT-S-L3-EOL'." .
+    rdfs:comment "Station id, e.g. 'PLANT-N-L1-EOL'." .
 
 # Test result
 :testId a owl:DatatypeProperty ; rdfs:domain :TestResult ; rdfs:range xsd:string .
