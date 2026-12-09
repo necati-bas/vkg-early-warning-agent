@@ -33,4 +33,4 @@ Sub-tasks (from [plan.md](plan.md) sections 8–9):
 - [x] T4.3b `ci.yml` job `evals` with `secrets.ANTHROPIC_API_KEY`, artifact upload, step summary; trigger: workflow_dispatch + PRs to main, 1 run (Q9 decided) — depends on T4.2b, T4.3a, Q9
 
 ## Step 5 – Documentation (FR5)
-- [ ] T5.1 README: architecture diagram, quick start, design decisions
+- [x] T5.1 README: architecture diagram, quick start, design decisions — `README.md`, example output in `docs/example-report.md`
