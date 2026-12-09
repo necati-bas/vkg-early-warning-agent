@@ -15,3 +15,6 @@ __pycache__/
 
 # Claude working file (local only, may contain private notes)
 PROGRESS.json
+
+# Eval results (local runs; CI uploads them as artifacts)
+evals/results/

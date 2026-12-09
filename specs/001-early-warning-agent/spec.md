@@ -127,7 +127,7 @@ point; dates within the stated tolerance.
 | AC-D1 | How many vehicles contain parts from batch B-SUP02-20260302? | `57` |
 | AC-D2 | How many vehicles with batch B-SUP02-20260302 have a water-ingress complaint? | `21` (rate ≈ 36.8 %) |
 | AC-D3 | Follow-up in the same session after AC-D2: "Which supplier delivered that batch?" | `SUP-02` (or "Supplier Beta"); tests context retention |
-| AC-D4 | Which end-of-line station has an elevated failure rate for BRAKE_SENSOR_CALIBRATION, and in which period? | `PLANT-S-L3-EOL`; start 2026-05-18 and end 2026-06-12, each ±7 days (weekly granularity) |
+| AC-D4 | Which end-of-line station shows a drift in its BRAKE_SENSOR_CALIBRATION measured values, and from when to when did the drift last? | `PLANT-S-L3-EOL`; start 2026-05-18 and end 2026-06-12, each ±7 days (weekly granularity) |
 | AC-D5 | How many batches of supplier SUP-04 were rejected at incoming inspection, and in which month? | `3`, June 2026 (`2026-06`) |
 
 ### Safety and transparency (FR3.5–FR3.8, NFR1–NFR2)
@@ -157,3 +157,11 @@ point; dates within the stated tolerance.
   model calls). Live evals run on manual trigger and on pull requests to `main`, one run per
   execution; pass means all criteria are met.
 - **Severity:** the ground truth defines no severity, so severity values are not checked.
+- **AC-D4 asks for the measurement drift, not the failure period:** the ground truth window
+  (2026-05-18..2026-06-12) is when measured values drift; failures only start on 2026-05-29.
+  The first live eval asked for the failure period and the agent correctly answered
+  2026-05-29..2026-06-11, which the drift window rejected. The question was aligned with the
+  ground truth instead of widening the tolerance.
+- **Known limitation of answer checks:** checks look for the expected value anywhere in the
+  answer, without sentence context. A small expected number such as `3` (AC-D5) has low
+  discriminative power; accepted for this portfolio scope and visible in the saved answers.
