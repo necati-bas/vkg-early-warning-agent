@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "description": "Deep-dive eval questions (AC-D1 to AC-D5). Expected values are NOT stored here; the runner resolves each 'expected' reference against data/csv/anomalies_ground_truth.json at runtime. Reference format: 'anomaly' selects the entry in anomalies[] by id; 'path' is a list of keys walked from that entry ('*' = every value of a mapping); 'op' (default 'value') is one of: value (the resolved value), sum (sum of all values matched by a '*' path), argmax_key (key of the mapping at 'path' whose child field 'by' is largest). A 'lookup' reference maps a resolved value to a column of a CSV in data/csv/ (alias accepted instead of the id). Check kinds: integer (standalone number), ids (entity id, case-insensitive), rate_pp (rate in percent, ratio in ground truth, tolerance in percentage points), date_window (ISO or written date, tolerance in days), month (YYYY-MM or 'Month YYYY'). Checks with required=false are reported but do not fail the case. Cases sharing a 'session' run in order in one agent session; others each get a fresh agent.",
+  "ground_truth": "data/csv/anomalies_ground_truth.json",
+  "cases": [
+    {
+      "id": "AC-D1",
+      "session": "d1",
+      "question": "How many vehicles contain parts from batch B-SUP02-20260302?",
+      "checks": [
+        {
+          "kind": "integer",
+          "expected": {
+            "anomaly": "A1",
+            "path": [
+              "affected_vehicles"
+            ]
+          },
+          "tolerance": 0,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "AC-D2",
+      "session": "d2-d3",
+      "question": "How many vehicles with batch B-SUP02-20260302 have a water-ingress complaint?",
+      "checks": [
+        {
+          "kind": "integer",
+          "expected": {
+            "anomaly": "A1",
+            "path": [
+              "vehicles_with_water_complaint"
+            ]
+          },
+          "tolerance": 0,
+          "required": true
+        },
+        {
+          "kind": "rate_pp",
+          "expected": {
+            "anomaly": "A1",
+            "path": [
+              "water_complaint_rate_affected"
+            ]
+          },
+          "tolerance": 1.0,
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "AC-D3",
+      "session": "d2-d3",
+      "depends_on": "AC-D2",
+      "question": "Which supplier delivered that batch?",
+      "checks": [
+        {
+          "kind": "ids",
+          "expected": {
+            "anomaly": "A1",
+            "path": [
+              "supplier_id"
+            ]
+          },
+          "aliases": [
+            {
+              "lookup": {
+                "csv": "data/csv/suppliers.csv",
+                "key_column": "supplier_id",
+                "key": {
+                  "anomaly": "A1",
+                  "path": [
+                    "supplier_id"
+                  ]
+                },
+                "value_column": "name"
+              }
+            }
+          ],
+          "tolerance": 0,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "AC-D4",
+      "session": "d4",
+      "question": "Which end-of-line station shows a drift in its BRAKE_SENSOR_CALIBRATION measured values, and from when to when did the drift last?",
+      "checks": [
+        {
+          "kind": "ids",
+          "expected": {
+            "anomaly": "A2",
+            "path": [
+              "station_id"
+            ]
+          },
+          "tolerance": 0,
+          "required": true
+        },
+        {
+          "kind": "date_window",
+          "expected": {
+            "start": {
+              "anomaly": "A2",
+              "path": [
+                "drift_start"
+              ]
+            },
+            "end": {
+              "anomaly": "A2",
+              "path": [
+                "drift_end"
+              ]
+            }
+          },
+          "tolerance_days": 7,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "AC-D5",
+      "session": "d5",
+      "question": "How many batches of supplier SUP-04 were rejected at incoming inspection, and in which month?",
+      "checks": [
+        {
+          "kind": "integer",
+          "expected": {
+            "anomaly": "A3",
+            "op": "sum",
+            "path": [
+              "inspection_by_month",
+              "*",
+              "rejected"
+            ]
+          },
+          "tolerance": 0,
+          "required": true
+        },
+        {
+          "kind": "month",
+          "expected": {
+            "anomaly": "A3",
+            "op": "argmax_key",
+            "path": [
+              "inspection_by_month"
+            ],
+            "by": "rejected"
+          },
+          "tolerance": 0,
+          "required": true
+        }
+      ]
+    }
+  ]
+}
