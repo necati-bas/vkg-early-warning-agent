@@ -1,0 +1,121 @@
+feedback_id,vehicle_id,feedback_date,channel,category,severity,text
+FB-000011,VH-000379,2026-02-21,app,electrical,1,Interior light flickers.
+FB-000003,VH-000110,2026-03-01,dealer,other,2,Seat adjustment feels stiff.
+FB-000001,VH-000002,2026-03-09,dealer,noise,1,Rattling noise from the dashboard at low speed.
+FB-000023,VH-000621,2026-03-13,app,noise,3,Squeaking sound when driving over bumps.
+FB-000007,VH-000292,2026-03-14,dealer,water_ingress,2,Water on the floor mat after rain.
+FB-000014,VH-000439,2026-03-20,dealer,water_ingress,2,"Damp smell inside, carpet wet near the door."
+FB-000002,VH-000028,2026-03-22,dealer,other,1,Seat adjustment feels stiff.
+FB-000013,VH-000412,2026-03-26,hotline,noise,1,Squeaking sound when driving over bumps.
+FB-000027,VH-000743,2026-03-28,hotline,noise,2,Wind noise from the driver side above 100 km/h.
+FB-000012,VH-000387,2026-04-08,app,noise,2,Squeaking sound when driving over bumps.
+FB-000022,VH-000572,2026-04-08,dealer,other,2,Fuel cap hard to open.
+FB-000043,VH-001029,2026-04-10,dealer,water_ingress,2,"Damp smell inside, carpet wet near the door."
+FB-000028,VH-000773,2026-04-15,dealer,water_ingress,2,"Damp smell inside, carpet wet near the door."
+FB-000062,VH-001123,2026-04-19,app,water_ingress,3,Water drips from the door frame after car wash.
+FB-000071,VH-001249,2026-04-19,dealer,infotainment,2,Navigation freezes after a few minutes.
+FB-000077,VH-001359,2026-04-21,dealer,infotainment,2,Navigation freezes after a few minutes.
+FB-000047,VH-001053,2026-04-22,dealer,water_ingress,2,Water on the floor mat after rain.
+FB-000030,VH-000788,2026-04-23,hotline,electrical,2,Battery warning appears without reason.
+FB-000036,VH-000919,2026-04-23,hotline,noise,1,Rattling noise from the dashboard at low speed.
+FB-000037,VH-000937,2026-04-24,app,infotainment,2,Phone connection drops repeatedly.
+FB-000060,VH-001109,2026-04-27,dealer,water_ingress,3,Water drips from the door frame after car wash.
+FB-000049,VH-001059,2026-04-28,dealer,water_ingress,2,Water drips from the door frame after car wash.
+FB-000017,VH-000489,2026-05-01,hotline,electrical,1,Interior light flickers.
+FB-000056,VH-001092,2026-05-01,dealer,water_ingress,3,Water on the floor mat after rain.
+FB-000005,VH-000212,2026-05-02,hotline,other,2,Seat adjustment feels stiff.
+FB-000021,VH-000570,2026-05-03,app,infotainment,2,Navigation freezes after a few minutes.
+FB-000058,VH-001099,2026-05-04,hotline,water_ingress,2,Water on the floor mat after rain.
+FB-000041,VH-000970,2026-05-07,dealer,infotainment,3,Display stays black after starting the car.
+FB-000075,VH-001299,2026-05-08,hotline,electrical,3,Interior light flickers.
+FB-000032,VH-000804,2026-05-09,dealer,electrical,3,Interior light flickers.
+FB-000044,VH-001030,2026-05-10,app,water_ingress,2,"Damp smell inside, carpet wet near the door."
+FB-000057,VH-001093,2026-05-14,hotline,water_ingress,3,Water on the floor mat after rain.
+FB-000061,VH-001114,2026-05-17,dealer,water_ingress,2,Water drips from the door frame after car wash.
+FB-000040,VH-000967,2026-05-19,dealer,electrical,2,Interior light flickers.
+FB-000091,VH-001584,2026-05-19,dealer,noise,1,Wind noise from the driver side above 100 km/h.
+FB-000026,VH-000727,2026-05-21,dealer,noise,3,Squeaking sound when driving over bumps.
+FB-000083,VH-001426,2026-05-23,dealer,electrical,1,Interior light flickers.
+FB-000018,VH-000537,2026-05-29,hotline,infotainment,3,Navigation freezes after a few minutes.
+FB-000050,VH-001069,2026-05-29,dealer,water_ingress,2,Water drips from the door frame after car wash.
+FB-000053,VH-001087,2026-05-31,dealer,water_ingress,3,Water drips from the door frame after car wash.
+FB-000063,VH-001133,2026-05-31,hotline,water_ingress,3,Water drips from the door frame after car wash.
+FB-000048,VH-001057,2026-06-01,dealer,water_ingress,2,Water on the floor mat after rain.
+FB-000073,VH-001254,2026-06-02,hotline,infotainment,1,Navigation freezes after a few minutes.
+FB-000102,VH-002044,2026-06-02,hotline,other,3,Paint scratch found at delivery.
+FB-000059,VH-001104,2026-06-04,dealer,water_ingress,2,"Damp smell inside, carpet wet near the door."
+FB-000109,VH-002297,2026-06-05,dealer,water_ingress,2,"Damp smell inside, carpet wet near the door."
+FB-000016,VH-000453,2026-06-06,dealer,noise,1,Wind noise from the driver side above 100 km/h.
+FB-000065,VH-001140,2026-06-06,dealer,water_ingress,3,Water drips from the door frame after car wash.
+FB-000054,VH-001089,2026-06-07,dealer,water_ingress,3,Water drips from the door frame after car wash.
+FB-000035,VH-000899,2026-06-08,app,noise,3,Rattling noise from the dashboard at low speed.
+FB-000031,VH-000794,2026-06-10,app,infotainment,3,Phone connection drops repeatedly.
+FB-000006,VH-000255,2026-06-13,hotline,electrical,1,Window lifter stops halfway.
+FB-000087,VH-001522,2026-06-13,dealer,infotainment,2,Phone connection drops repeatedly.
+FB-000055,VH-001090,2026-06-14,hotline,water_ingress,3,Water drips from the door frame after car wash.
+FB-000097,VH-001774,2026-06-14,dealer,noise,2,Squeaking sound when driving over bumps.
+FB-000088,VH-001530,2026-06-17,dealer,infotainment,1,Display stays black after starting the car.
+FB-000064,VH-001136,2026-06-19,dealer,water_ingress,3,Water on the floor mat after rain.
+FB-000084,VH-001449,2026-06-20,dealer,electrical,3,Window lifter stops halfway.
+FB-000066,VH-001141,2026-06-21,app,water_ingress,3,Water on the floor mat after rain.
+FB-000033,VH-000873,2026-06-23,hotline,other,3,Paint scratch found at delivery.
+FB-000080,VH-001395,2026-06-23,dealer,water_ingress,2,Water drips from the door frame after car wash.
+FB-000081,VH-001407,2026-06-23,dealer,infotainment,2,Display stays black after starting the car.
+FB-000111,VH-002431,2026-06-23,dealer,brake_warning,1,Brake wear warning shows although pads are new.
+FB-000034,VH-000889,2026-06-25,hotline,electrical,1,Battery warning appears without reason.
+FB-000070,VH-001246,2026-06-26,hotline,electrical,2,Battery warning appears without reason.
+FB-000103,VH-002112,2026-06-26,hotline,noise,1,Rattling noise from the dashboard at low speed.
+FB-000042,VH-001028,2026-06-27,hotline,brake_warning,3,Brake wear warning shows although pads are new.
+FB-000039,VH-000959,2026-06-29,dealer,brake_warning,2,Brake wear warning shows although pads are new.
+FB-000051,VH-001071,2026-06-29,dealer,water_ingress,3,"Damp smell inside, carpet wet near the door."
+FB-000076,VH-001340,2026-07-01,hotline,brake_warning,1,Brake wear warning shows although pads are new.
+FB-000074,VH-001262,2026-07-02,dealer,noise,1,Squeaking sound when driving over bumps.
+FB-000095,VH-001676,2026-07-04,dealer,brake_warning,2,Brake wear warning shows although pads are new.
+FB-000121,VH-002571,2026-07-05,app,infotainment,2,Navigation freezes after a few minutes.
+FB-000010,VH-000375,2026-07-06,dealer,brake_warning,2,Brake wear warning shows although pads are new.
+FB-000085,VH-001460,2026-07-06,hotline,infotainment,2,Phone connection drops repeatedly.
+FB-000100,VH-001919,2026-07-10,dealer,infotainment,1,Phone connection drops repeatedly.
+FB-000112,VH-002461,2026-07-10,dealer,noise,3,Wind noise from the driver side above 100 km/h.
+FB-000004,VH-000114,2026-07-12,dealer,noise,2,Squeaking sound when driving over bumps.
+FB-000106,VH-002242,2026-07-16,app,noise,2,Wind noise from the driver side above 100 km/h.
+FB-000008,VH-000318,2026-07-22,dealer,water_ingress,2,Water on the floor mat after rain.
+FB-000072,VH-001252,2026-07-22,hotline,brake_warning,2,Brake wear warning shows although pads are new.
+FB-000118,VH-002526,2026-07-22,dealer,other,3,Paint scratch found at delivery.
+FB-000137,VH-002812,2026-07-25,app,infotainment,1,Navigation freezes after a few minutes.
+FB-000046,VH-001052,2026-07-26,dealer,noise,3,Squeaking sound when driving over bumps.
+FB-000127,VH-002625,2026-07-26,hotline,electrical,2,Interior light flickers.
+FB-000093,VH-001616,2026-07-27,dealer,electrical,3,Battery warning appears without reason.
+FB-000096,VH-001735,2026-07-29,dealer,electrical,3,Battery warning appears without reason.
+FB-000113,VH-002462,2026-07-29,app,noise,1,Squeaking sound when driving over bumps.
+FB-000020,VH-000554,2026-07-31,app,other,1,Paint scratch found at delivery.
+FB-000024,VH-000653,2026-07-31,app,noise,3,Rattling noise from the dashboard at low speed.
+FB-000025,VH-000711,2026-08-01,hotline,noise,2,Squeaking sound when driving over bumps.
+FB-000136,VH-002803,2026-08-01,hotline,water_ingress,2,Water drips from the door frame after car wash.
+FB-000009,VH-000367,2026-08-02,hotline,infotainment,2,Display stays black after starting the car.
+FB-000107,VH-002249,2026-08-03,dealer,noise,2,Squeaking sound when driving over bumps.
+FB-000019,VH-000547,2026-08-07,dealer,noise,3,Wind noise from the driver side above 100 km/h.
+FB-000129,VH-002670,2026-08-09,app,infotainment,3,Phone connection drops repeatedly.
+FB-000089,VH-001544,2026-08-11,app,electrical,3,Window lifter stops halfway.
+FB-000104,VH-002121,2026-08-13,hotline,noise,2,Rattling noise from the dashboard at low speed.
+FB-000015,VH-000445,2026-08-14,hotline,brake_warning,1,Brake wear warning shows although pads are new.
+FB-000038,VH-000953,2026-08-15,dealer,other,2,Fuel cap hard to open.
+FB-000045,VH-001033,2026-08-16,hotline,brake_warning,3,Brake warning light comes on intermittently.
+FB-000086,VH-001483,2026-08-16,app,infotainment,1,Display stays black after starting the car.
+FB-000068,VH-001208,2026-08-20,dealer,noise,2,Rattling noise from the dashboard at low speed.
+FB-000078,VH-001376,2026-08-20,dealer,infotainment,3,Phone connection drops repeatedly.
+FB-000148,VH-003146,2026-08-20,hotline,noise,1,Rattling noise from the dashboard at low speed.
+FB-000052,VH-001075,2026-08-29,dealer,brake_warning,1,Brake warning light comes on intermittently.
+FB-000082,VH-001414,2026-08-30,dealer,other,1,Seat adjustment feels stiff.
+FB-000135,VH-002799,2026-08-30,dealer,infotainment,2,Display stays black after starting the car.
+FB-000092,VH-001610,2026-08-31,hotline,other,1,Seat adjustment feels stiff.
+FB-000079,VH-001391,2026-09-09,dealer,electrical,1,Window lifter stops halfway.
+FB-000128,VH-002664,2026-09-09,dealer,infotainment,1,Navigation freezes after a few minutes.
+FB-000114,VH-002475,2026-09-14,dealer,noise,3,Rattling noise from the dashboard at low speed.
+FB-000090,VH-001583,2026-09-16,hotline,infotainment,1,Phone connection drops repeatedly.
+FB-000110,VH-002364,2026-09-18,dealer,brake_warning,1,Brake warning light comes on intermittently.
+FB-000067,VH-001161,2026-09-21,dealer,infotainment,3,Phone connection drops repeatedly.
+FB-000143,VH-002968,2026-09-21,dealer,brake_warning,1,Brake wear warning shows although pads are new.
+FB-000132,VH-002786,2026-09-22,hotline,infotainment,2,Phone connection drops repeatedly.
+FB-000029,VH-000781,2026-09-25,dealer,infotainment,1,Navigation freezes after a few minutes.
+FB-000094,VH-001618,2026-09-26,dealer,electrical,2,Window lifter stops halfway.
+FB-000145,VH-003112,2026-09-28,hotline,other,1,Paint scratch found at delivery.

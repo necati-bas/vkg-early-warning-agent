@@ -1,0 +1,7 @@
+supplier_id,name,country,part_type,part_description
+SUP-01,Supplier Alpha,DE,SEAL,Door seal
+SUP-02,Supplier Beta,PL,SEAL,Door seal
+SUP-03,Supplier Gamma,CZ,BRAKE_SENSOR,Brake pad wear sensor
+SUP-04,Supplier Delta,HU,BRAKE_SENSOR,Brake pad wear sensor
+SUP-05,Supplier Epsilon,DE,CONTROL_UNIT,Body control unit
+SUP-06,Supplier Zeta,RO,WIRING_HARNESS,Wiring harness

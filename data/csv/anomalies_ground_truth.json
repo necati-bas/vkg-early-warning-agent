@@ -1,0 +1,78 @@
+{
+  "dataset": {
+    "seed": 42,
+    "production_start": "2026-01-05",
+    "production_end": "2026-06-30",
+    "data_end": "2026-09-30",
+    "vehicles": 3175
+  },
+  "anomalies": [
+    {
+      "id": "A1",
+      "type": "defective_supplier_batch",
+      "description": "Seal batch from Supplier Beta passed incoming inspection but causes water-ingress complaints weeks after sale.",
+      "supplier_id": "SUP-02",
+      "batch_id": "B-SUP02-20260302",
+      "part_type": "SEAL",
+      "affected_vehicles": 57,
+      "vehicles_with_water_complaint": 21,
+      "water_complaint_rate_affected": 0.3684,
+      "water_complaint_rate_other": 0.0022
+    },
+    {
+      "id": "A2",
+      "type": "test_station_drift",
+      "description": "Brake sensor calibration at one end-of-line station drifts upward until maintenance; failure rate rises at this station only.",
+      "station_id": "PLANT-S-L3-EOL",
+      "test_type": "BRAKE_SENSOR_CALIBRATION",
+      "drift_start": "2026-05-18",
+      "drift_end": "2026-06-12",
+      "fail_rate_station_in_window": 0.1524,
+      "fail_rate_elsewhere": 0.0003
+    },
+    {
+      "id": "A3",
+      "type": "supplier_quality_trend",
+      "description": "Incoming-inspection defects of Supplier Delta rise steadily; rejected batches are not used, so no customer impact yet.",
+      "supplier_id": "SUP-04",
+      "trend_start": "2026-04-27",
+      "inspection_by_month": {
+        "2025-12": {
+          "batches": 1,
+          "rejected": 0,
+          "defects": 0
+        },
+        "2026-01": {
+          "batches": 4,
+          "rejected": 0,
+          "defects": 2
+        },
+        "2026-02": {
+          "batches": 4,
+          "rejected": 0,
+          "defects": 5
+        },
+        "2026-03": {
+          "batches": 5,
+          "rejected": 0,
+          "defects": 6
+        },
+        "2026-04": {
+          "batches": 4,
+          "rejected": 0,
+          "defects": 2
+        },
+        "2026-05": {
+          "batches": 4,
+          "rejected": 0,
+          "defects": 8
+        },
+        "2026-06": {
+          "batches": 5,
+          "rejected": 3,
+          "defects": 25
+        }
+      }
+    }
+  ]
+}
