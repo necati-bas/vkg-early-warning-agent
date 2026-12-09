@@ -154,8 +154,8 @@ point; dates within the stated tolerance.
 - **False positives (decided):** evals list extra findings but do not fail on them; pass
   means all ground-truth anomalies are found (AC-R).
 - **LLM variance and cost in CI (decided):** unit tests and smoke test run on every push (no
-  model calls). Live evals run on manual trigger and on pull requests to `main`, one run per
-  execution; pass means all criteria are met.
+  model calls). Live evals run on manual trigger and on pull requests to `main` that change more
+  than docs (README, `*.md`, `docs/`, `specs/`), one run per execution; pass means all criteria are met.
 - **Severity:** the ground truth defines no severity, so severity values are not checked.
 - **AC-D4 asks for the measurement drift, not the failure period:** the ground truth window
   (2026-05-18..2026-06-12) is when measured values drift; failures only start on 2026-05-29.

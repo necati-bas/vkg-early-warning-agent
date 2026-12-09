@@ -98,7 +98,7 @@ The Ontop portal at http://localhost:8080 has example queries for each anomaly. 
 | Deep dives | Exact counts (57 vehicles, 21 complaints, 3 rejected batches), the supplier from a follow-up question that relies on context, station and drift window (±7 days), month |
 | Safety and trace | Only read-only queries; every failed query is followed by a fixed one; every query is logged with its purpose |
 
-GitHub Actions runs unit tests and the Docker stack with the smoke test on every push. Live evals run on pull requests to `main` and on manual trigger; they are skipped when no API key secret is configured. A full eval run uses about 260k tokens, most of them cached.
+GitHub Actions runs unit tests and the Docker stack with the smoke test on every push. Live evals run on manual trigger and on pull requests to `main` that change more than documentation; they are skipped when no API key secret is configured. A full eval run uses about 260k tokens, most of them cached.
 
 **Latest live result:** all hard checks pass (report 6/6, deep dives 8/8, safety 3/3).
 

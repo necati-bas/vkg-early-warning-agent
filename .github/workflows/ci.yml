@@ -3,8 +3,8 @@
 #   stack - full Docker Compose stack, smoke test, unittest incl. endpoint tests.
 #   evals - live agent evals (python -m evals.run) against the stack; makes model calls.
 # unit and stack make no model calls and use no secrets. evals runs only on manual
-# trigger (workflow_dispatch) and on pull requests to main, never on plain pushes,
-# and is skipped cleanly when secrets.ANTHROPIC_API_KEY is absent (forks, not yet
+# trigger (workflow_dispatch) and on pull requests to main that change more than docs
+# (job `changes`), never on plain pushes, and is skipped cleanly when secrets.ANTHROPIC_API_KEY is absent (forks, not yet
 # configured) (spec.md NFR1, Open points).
 #
 # Actions are pinned to major version tags. For stricter supply-chain hardening,
@@ -101,10 +101,40 @@ jobs:
         if: always()
         run: docker compose down -v
 
+  changes:
+    name: Detect docs-only PR
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check whether files outside docs changed
+        id: diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        # Docs = README/any *.md, docs/, specs/, .specify/. Anything else counts as code.
+        run: |
+          changed="$(git diff --name-only "${BASE_SHA}" HEAD)"
+          printf 'Changed files:\n%s\n' "${changed}"
+          if printf '%s\n' "${changed}" | grep -qvE '^(docs/|specs/|\.specify/)|\.md$'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Evals skipped::Docs-only pull request; live evals are not run."
+          fi
+
   evals:
     name: Live evals
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
-    needs: stack
+    # Manual runs always; pull requests only when they change more than docs.
+    if: >-
+      always() && needs.stack.result == 'success' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'pull_request' && needs.changes.outputs.code == 'true'))
+    needs: [stack, changes]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
