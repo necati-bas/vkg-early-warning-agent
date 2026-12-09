@@ -8,7 +8,7 @@
 # configured) (spec.md NFR1, Open points).
 #
 # Actions are pinned to major version tags. For stricter supply-chain hardening,
-# pin them to full commit SHAs instead (e.g. actions/checkout@<sha> # v4).
+# pin them to full commit SHAs instead (e.g. actions/checkout@<sha> # v7).
 name: CI
 
 on:
@@ -39,9 +39,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
@@ -58,9 +58,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
@@ -115,10 +115,10 @@ jobs:
         if: env.HAS_API_KEY != 'true'
         run: echo "::notice title=Evals skipped::secrets.ANTHROPIC_API_KEY is not available (fork PR or not configured). Live evals were not run."
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.HAS_API_KEY == 'true'
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: env.HAS_API_KEY == 'true'
         with:
           python-version: "3.13"
@@ -163,6 +163,9 @@ jobs:
           EVAL_MAX_TOKENS: "1500000"
           EVAL_ONLY: ${{ inputs.only || 'all' }}
         run: |
+          # A secret pasted with a trailing newline/space breaks the HTTP auth header.
+          ANTHROPIC_API_KEY="$(printf '%s' "${ANTHROPIC_API_KEY}" | tr -d '[:space:]')"
+          export ANTHROPIC_API_KEY
           if [ "${EVAL_ONLY}" = "all" ]; then
             python -m evals.run
           else
@@ -171,7 +174,7 @@ jobs:
 
       - name: Upload eval results
         if: always() && env.HAS_API_KEY == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: eval-results-${{ github.run_id }}-${{ github.run_attempt }}
           path: evals/results/
