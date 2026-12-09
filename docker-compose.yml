@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_DB: quality
+      POSTGRES_USER: quality_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
+      # used by db/init/03_readonly_user.sh to create the read-only user for Ontop
+      ONTOP_DB_PASSWORD: ${ONTOP_DB_PASSWORD:?Set ONTOP_DB_PASSWORD in .env (see .env.example)}
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - ./data/csv:/data/csv:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      # TCP check: only succeeds after the init scripts have finished
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "quality_admin", "-d", "quality"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  ontop:
+    build: ./ontop
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ONTOP_ONTOLOGY_FILE: /opt/ontop/input/ontology.ttl
+      ONTOP_MAPPING_FILE: /opt/ontop/input/mapping.obda
+      ONTOP_PROPERTIES_FILE: /opt/ontop/input/ontop.properties
+      ONTOP_PORTAL_FILE: /opt/ontop/input/portal.toml
+      ONTOP_DB_USER: ontop_reader
+      ONTOP_DB_PASSWORD: ${ONTOP_DB_PASSWORD}
+      ONTOP_ENABLE_DOWNLOAD_ONTOLOGY: "true"
+      ONTOP_WAIT_FOR: postgres:5432
+    volumes:
+      - ./ontop/input:/opt/ontop/input:ro
+    ports:
+      - "127.0.0.1:8080:8080"

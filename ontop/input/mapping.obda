@@ -1,0 +1,44 @@
+[PrefixDeclaration]
+:		https://example.org/ew#
+owl:		http://www.w3.org/2002/07/owl#
+rdf:		http://www.w3.org/1999/02/22-rdf-syntax-ns#
+rdfs:		http://www.w3.org/2000/01/rdf-schema#
+xsd:		http://www.w3.org/2001/XMLSchema#
+
+[MappingDeclaration] @collection [[
+mappingId	supplier
+target		:supplier/{supplier_id} a :Supplier ; :supplierId {supplier_id}^^xsd:string ; :supplierName {name}^^xsd:string ; :country {country}^^xsd:string ; :partType {part_type}^^xsd:string ; :partDescription {part_description}^^xsd:string .
+source		SELECT supplier_id, name, country, part_type, part_description FROM suppliers
+
+mappingId	batch
+target		:batch/{batch_id} a :SupplierBatch ; :batchId {batch_id}^^xsd:string ; :suppliedBy :supplier/{supplier_id} ; :partType {part_type}^^xsd:string ; :deliveryDate {delivery_date}^^xsd:date ; :quantity {quantity}^^xsd:integer ; :inspectionSampleSize {inspection_sample_size}^^xsd:integer ; :inspectionDefects {inspection_defects}^^xsd:integer ; :inspectionResult {inspection_result}^^xsd:string .
+source		SELECT batch_id, supplier_id, part_type, delivery_date, quantity, inspection_sample_size, inspection_defects, inspection_result FROM supplier_batches
+
+mappingId	vehicle
+target		:vehicle/{vehicle_id} a :Vehicle ; :vehicleId {vehicle_id}^^xsd:string ; :model {model}^^xsd:string ; :plant {plant}^^xsd:string ; :productionLine {line}^^xsd:string ; :productionDate {production_date}^^xsd:date ; :saleDate {sale_date}^^xsd:date .
+source		SELECT vehicle_id, model, plant, line, production_date, sale_date FROM vehicles
+
+mappingId	vehicle-component
+target		:vehicle/{vehicle_id} :containsBatch :batch/{batch_id} .
+source		SELECT vehicle_id, batch_id FROM vehicle_components
+
+mappingId	station
+target		:station/{station_id} a :TestStation ; :stationId {station_id}^^xsd:string .
+source		SELECT DISTINCT station_id FROM test_results
+
+mappingId	test-result
+target		:test/{test_id} a :TestResult ; :testId {test_id}^^xsd:string ; :testedVehicle :vehicle/{vehicle_id} ; :atStation :station/{station_id} ; :testType {test_type}^^xsd:string ; :testDate {test_date}^^xsd:date ; :measuredValue {measured_value}^^xsd:decimal ; :unit {unit}^^xsd:string ; :result {result}^^xsd:string .
+source		SELECT test_id, vehicle_id, station_id, test_type, test_date, measured_value, unit, result FROM test_results
+
+mappingId	test-lower-limit
+target		:test/{test_id} :lowerLimit {lower_limit}^^xsd:decimal .
+source		SELECT test_id, lower_limit FROM test_results WHERE lower_limit IS NOT NULL
+
+mappingId	test-upper-limit
+target		:test/{test_id} :upperLimit {upper_limit}^^xsd:decimal .
+source		SELECT test_id, upper_limit FROM test_results WHERE upper_limit IS NOT NULL
+
+mappingId	feedback
+target		:feedback/{feedback_id} a :CustomerFeedback ; :feedbackId {feedback_id}^^xsd:string ; :aboutVehicle :vehicle/{vehicle_id} ; :feedbackDate {feedback_date}^^xsd:date ; :channel {channel}^^xsd:string ; :category {category}^^xsd:string ; :severity {severity}^^xsd:integer ; :feedbackText {text}^^xsd:string .
+source		SELECT feedback_id, vehicle_id, feedback_date, channel, category, severity, text FROM customer_feedback
+]]

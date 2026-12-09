@@ -1,0 +1,3 @@
+# Sanity check: number of vehicles in the knowledge graph.
+PREFIX : <https://example.org/ew#>
+SELECT (COUNT(?v) AS ?vehicles) WHERE { ?v a :Vehicle . }

@@ -1,0 +1,13 @@
+# A3: Which suppliers have rejected batches at incoming inspection?
+PREFIX : <https://example.org/ew#>
+SELECT ?supplierId ?supplierName (COUNT(?batch) AS ?rejectedBatches) (SUM(?defects) AS ?defectsInRejected)
+WHERE {
+  ?batch a :SupplierBatch ;
+         :inspectionResult "REJECTED" ;
+         :inspectionDefects ?defects ;
+         :suppliedBy ?supplier .
+  ?supplier :supplierId ?supplierId ;
+            :supplierName ?supplierName .
+}
+GROUP BY ?supplierId ?supplierName
+ORDER BY DESC(?rejectedBatches)

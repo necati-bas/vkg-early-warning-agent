@@ -1,0 +1,47 @@
+title = "VKG Early Warning - Synthetic Automotive Quality Data"
+
+[[tabGroups]]
+name = "Anomaly checks"
+
+[[tabGroups.tabs]]
+name = "A1 Water complaints by seal batch"
+query = """
+PREFIX : <https://example.org/ew#>
+SELECT ?batchId ?supplierName (COUNT(DISTINCT ?vehicle) AS ?vehiclesWithComplaint)
+WHERE {
+  ?feedback a :CustomerFeedback ; :category "water_ingress" ; :aboutVehicle ?vehicle .
+  ?vehicle :containsBatch ?batch .
+  ?batch :partType "SEAL" ; :batchId ?batchId ; :suppliedBy ?supplier .
+  ?supplier :supplierName ?supplierName .
+}
+GROUP BY ?batchId ?supplierName
+ORDER BY DESC(?vehiclesWithComplaint)
+LIMIT 5
+"""
+
+[[tabGroups.tabs]]
+name = "A2 Calibration fails by station"
+query = """
+PREFIX : <https://example.org/ew#>
+SELECT ?stationId (COUNT(?test) AS ?fails) (MIN(?date) AS ?firstFail) (MAX(?date) AS ?lastFail)
+WHERE {
+  ?test a :TestResult ; :testType "BRAKE_SENSOR_CALIBRATION" ; :result "FAIL" ;
+        :testDate ?date ; :atStation ?station .
+  ?station :stationId ?stationId .
+}
+GROUP BY ?stationId
+ORDER BY DESC(?fails)
+"""
+
+[[tabGroups.tabs]]
+name = "A3 Rejected batches by supplier"
+query = """
+PREFIX : <https://example.org/ew#>
+SELECT ?supplierId ?supplierName (COUNT(?batch) AS ?rejectedBatches)
+WHERE {
+  ?batch a :SupplierBatch ; :inspectionResult "REJECTED" ; :suppliedBy ?supplier .
+  ?supplier :supplierId ?supplierId ; :supplierName ?supplierName .
+}
+GROUP BY ?supplierId ?supplierName
+ORDER BY DESC(?rejectedBatches)
+"""

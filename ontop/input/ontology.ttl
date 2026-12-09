@@ -1,0 +1,127 @@
+@prefix :     <https://example.org/ew#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Comments are written for humans AND for the LLM agent, which reads this file to write SPARQL.
+
+<https://example.org/ew> a owl:Ontology ;
+    rdfs:label "Early Warning Quality Ontology" ;
+    rdfs:comment "Synthetic automotive quality domain: suppliers deliver batches, batches are built into vehicles, vehicles are tested at end-of-line stations and receive customer feedback after sale." .
+
+# ---------- Classes ----------
+
+:Supplier a owl:Class ;
+    rdfs:label "Supplier" ;
+    rdfs:comment "A (fictional) company delivering one part type." .
+
+:SupplierBatch a owl:Class ;
+    rdfs:label "Supplier batch" ;
+    rdfs:comment "A weekly delivery of parts from one supplier, with incoming-inspection result. Rejected batches are never built into vehicles." .
+
+:Vehicle a owl:Class ;
+    rdfs:label "Vehicle" ;
+    rdfs:comment "A produced vehicle. Contains exactly one batch per part type." .
+
+:TestStation a owl:Class ;
+    rdfs:label "Test station" ;
+    rdfs:comment "End-of-line test station, identified as <plant>-<line>-EOL." .
+
+:TestResult a owl:Class ;
+    rdfs:label "Test result" ;
+    rdfs:comment "One end-of-line measurement of one vehicle at one station." .
+
+:CustomerFeedback a owl:Class ;
+    rdfs:label "Customer feedback" ;
+    rdfs:comment "A complaint about a vehicle after sale." .
+
+# ---------- Object properties (links) ----------
+
+:suppliedBy a owl:ObjectProperty ;
+    rdfs:domain :SupplierBatch ; rdfs:range :Supplier ;
+    rdfs:comment "Batch -> supplier that delivered it." .
+
+:containsBatch a owl:ObjectProperty ;
+    rdfs:domain :Vehicle ; rdfs:range :SupplierBatch ;
+    rdfs:comment "Vehicle -> batch whose parts were built into it (one per part type)." .
+
+:testedVehicle a owl:ObjectProperty ;
+    rdfs:domain :TestResult ; rdfs:range :Vehicle ;
+    rdfs:comment "Test result -> tested vehicle." .
+
+:atStation a owl:ObjectProperty ;
+    rdfs:domain :TestResult ; rdfs:range :TestStation ;
+    rdfs:comment "Test result -> station where the test ran." .
+
+:aboutVehicle a owl:ObjectProperty ;
+    rdfs:domain :CustomerFeedback ; rdfs:range :Vehicle ;
+    rdfs:comment "Feedback -> vehicle the complaint is about." .
+
+# ---------- Datatype properties ----------
+
+# Supplier
+:supplierId a owl:DatatypeProperty ; rdfs:domain :Supplier ; rdfs:range xsd:string ;
+    rdfs:comment "Supplier id, e.g. 'SUP-02'." .
+:supplierName a owl:DatatypeProperty ; rdfs:domain :Supplier ; rdfs:range xsd:string ;
+    rdfs:comment "Fictional supplier name, e.g. 'Supplier Beta'." .
+:country a owl:DatatypeProperty ; rdfs:domain :Supplier ; rdfs:range xsd:string ;
+    rdfs:comment "ISO country code." .
+:partType a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "Part type of a supplier or batch: SEAL, BRAKE_SENSOR, CONTROL_UNIT, WIRING_HARNESS." .
+:partDescription a owl:DatatypeProperty ; rdfs:domain :Supplier ; rdfs:range xsd:string ;
+    rdfs:comment "Human-readable part type, e.g. 'Door seal'." .
+
+# Batch
+:batchId a owl:DatatypeProperty ; rdfs:domain :SupplierBatch ; rdfs:range xsd:string ;
+    rdfs:comment "Batch id, format B-<supplier>-<yyyymmdd>, e.g. 'B-SUP02-20260302'." .
+:deliveryDate a owl:DatatypeProperty ; rdfs:domain :SupplierBatch ; rdfs:range xsd:date .
+:quantity a owl:DatatypeProperty ; rdfs:domain :SupplierBatch ; rdfs:range xsd:integer .
+:inspectionSampleSize a owl:DatatypeProperty ; rdfs:domain :SupplierBatch ; rdfs:range xsd:integer ;
+    rdfs:comment "Number of parts checked at incoming inspection." .
+:inspectionDefects a owl:DatatypeProperty ; rdfs:domain :SupplierBatch ; rdfs:range xsd:integer ;
+    rdfs:comment "Defective parts found in the inspection sample." .
+:inspectionResult a owl:DatatypeProperty ; rdfs:domain :SupplierBatch ; rdfs:range xsd:string ;
+    rdfs:comment "ACCEPTED or REJECTED." .
+
+# Vehicle
+:vehicleId a owl:DatatypeProperty ; rdfs:domain :Vehicle ; rdfs:range xsd:string ;
+    rdfs:comment "Vehicle id, e.g. 'VH-000123'." .
+:model a owl:DatatypeProperty ; rdfs:domain :Vehicle ; rdfs:range xsd:string ;
+    rdfs:comment "Fictional model name: Aurora, Borealis, Cirrus." .
+:plant a owl:DatatypeProperty ; rdfs:domain :Vehicle ; rdfs:range xsd:string ;
+    rdfs:comment "Production plant: PLANT-N or PLANT-S." .
+:productionLine a owl:DatatypeProperty ; rdfs:domain :Vehicle ; rdfs:range xsd:string ;
+    rdfs:comment "Line within the plant: L1, L2, L3." .
+:productionDate a owl:DatatypeProperty ; rdfs:domain :Vehicle ; rdfs:range xsd:date .
+:saleDate a owl:DatatypeProperty ; rdfs:domain :Vehicle ; rdfs:range xsd:date .
+
+# Test station
+:stationId a owl:DatatypeProperty ; rdfs:domain :TestStation ; rdfs:range xsd:string ;
+    rdfs:comment "Station id, e.g. 'PLANT-S-L3-EOL'." .
+
+# Test result
+:testId a owl:DatatypeProperty ; rdfs:domain :TestResult ; rdfs:range xsd:string .
+:testType a owl:DatatypeProperty ; rdfs:domain :TestResult ; rdfs:range xsd:string ;
+    rdfs:comment "WATER_TIGHTNESS, BRAKE_SENSOR_CALIBRATION or ELECTRICAL_INSULATION." .
+:testDate a owl:DatatypeProperty ; rdfs:domain :TestResult ; rdfs:range xsd:date .
+:measuredValue a owl:DatatypeProperty ; rdfs:domain :TestResult ; rdfs:range xsd:decimal .
+:unit a owl:DatatypeProperty ; rdfs:domain :TestResult ; rdfs:range xsd:string .
+:lowerLimit a owl:DatatypeProperty ; rdfs:domain :TestResult ; rdfs:range xsd:decimal ;
+    rdfs:comment "Lower spec limit; absent if the test has none." .
+:upperLimit a owl:DatatypeProperty ; rdfs:domain :TestResult ; rdfs:range xsd:decimal ;
+    rdfs:comment "Upper spec limit; absent if the test has none." .
+:result a owl:DatatypeProperty ; rdfs:domain :TestResult ; rdfs:range xsd:string ;
+    rdfs:comment "PASS or FAIL." .
+
+# Customer feedback
+:feedbackId a owl:DatatypeProperty ; rdfs:domain :CustomerFeedback ; rdfs:range xsd:string .
+:feedbackDate a owl:DatatypeProperty ; rdfs:domain :CustomerFeedback ; rdfs:range xsd:date .
+:channel a owl:DatatypeProperty ; rdfs:domain :CustomerFeedback ; rdfs:range xsd:string ;
+    rdfs:comment "dealer, hotline or app." .
+:category a owl:DatatypeProperty ; rdfs:domain :CustomerFeedback ; rdfs:range xsd:string ;
+    rdfs:comment "noise, infotainment, electrical, brake_warning, water_ingress, other." .
+:severity a owl:DatatypeProperty ; rdfs:domain :CustomerFeedback ; rdfs:range xsd:integer ;
+    rdfs:comment "1 (low) to 3 (high)." .
+:feedbackText a owl:DatatypeProperty ; rdfs:domain :CustomerFeedback ; rdfs:range xsd:string ;
+    rdfs:comment "Free-text complaint." .

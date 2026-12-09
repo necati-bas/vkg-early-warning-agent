@@ -8,10 +8,10 @@ Each step needs the owner's OK before the next one starts.
 - [x] T1.3 Run generator, verify anomalies are visible in the data (deterministic, verified)
 
 ## Step 2 – Virtual Knowledge Graph (FR2)
-- [ ] T2.1 Docker Compose: PostgreSQL with schema + CSV import
-- [ ] T2.2 Ontology (OWL/Turtle) for supplier, batch, vehicle, test, feedback
-- [ ] T2.3 Ontop mappings + SPARQL endpoint service
-- [ ] T2.4 Smoke-test SPARQL queries for each anomaly
+- [x] T2.1 Docker Compose: PostgreSQL with schema + CSV import (read-only user for Ontop)
+- [x] T2.2 Ontology (OWL/Turtle) for supplier, batch, vehicle, test, feedback
+- [x] T2.3 Ontop mappings + SPARQL endpoint service (+ portal with example queries)
+- [x] T2.4 Smoke-test SPARQL queries for each anomaly — 6/6 passed against the real Docker stack (Postgres + Ontop)
 
 ## Step 3 – Agent (FR3)
 - [ ] T3.1 Choose LLM provider, `.env.example`, config

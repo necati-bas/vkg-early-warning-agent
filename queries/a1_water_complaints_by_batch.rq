@@ -1,0 +1,16 @@
+# A1: Which seal batches are linked to the most water-ingress complaints?
+PREFIX : <https://example.org/ew#>
+SELECT ?batchId ?supplierName (COUNT(DISTINCT ?vehicle) AS ?vehiclesWithComplaint)
+WHERE {
+  ?feedback a :CustomerFeedback ;
+            :category "water_ingress" ;
+            :aboutVehicle ?vehicle .
+  ?vehicle :containsBatch ?batch .
+  ?batch :partType "SEAL" ;
+         :batchId ?batchId ;
+         :suppliedBy ?supplier .
+  ?supplier :supplierName ?supplierName .
+}
+GROUP BY ?batchId ?supplierName
+ORDER BY DESC(?vehiclesWithComplaint)
+LIMIT 5

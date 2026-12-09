@@ -1,0 +1,13 @@
+# A2: Which end-of-line station has the most brake-sensor calibration failures, and when?
+PREFIX : <https://example.org/ew#>
+SELECT ?stationId (COUNT(?test) AS ?fails) (MIN(?date) AS ?firstFail) (MAX(?date) AS ?lastFail)
+WHERE {
+  ?test a :TestResult ;
+        :testType "BRAKE_SENSOR_CALIBRATION" ;
+        :result "FAIL" ;
+        :testDate ?date ;
+        :atStation ?station .
+  ?station :stationId ?stationId .
+}
+GROUP BY ?stationId
+ORDER BY DESC(?fails)
