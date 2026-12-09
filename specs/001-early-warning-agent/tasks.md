@@ -22,7 +22,7 @@ Each step needs the owner's OK before the next one starts.
 ## Step 4 – Evals + CI (FR4)
 - [x] T4.1 Eval set (questions + expected results from ground truth) — `evals/cases.json`
 - [x] T4.2 Eval runner — `python -m evals.run`; live: report 6/6 hard checks, deep dives 8/8 hard checks (after AC-D4 fix)
-- [ ] T4.3 GitHub Actions workflow — written; pending first green run on GitHub (needs secret ANTHROPIC_API_KEY for evals job)
+- [x] T4.3 GitHub Actions workflow — green on GitHub incl. live evals (run 48345713692, all hard checks pass)
 
 Sub-tasks (from [plan.md](plan.md) sections 8–9):
 - [x] T4.1a [P] `evals/cases.json`: deep-dive questions AC-D1–D5 mapped to ground-truth fields (no hard-coded expected values) — depends on T4.1
